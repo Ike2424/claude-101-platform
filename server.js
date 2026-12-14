@@ -258,6 +258,7 @@ app.get('/sitemap.xml', (_req, res) => {
     { loc: '/blog/politica-uso-ia-despacho-abogados-plantilla', priority: '0.9', changefreq: 'monthly' },
     { loc: '/blog/notebooklm-gemini-notebook-para-abogados', priority: '0.9', changefreq: 'monthly' },
     { loc: '/blog/circular-3-2026-cgae-inteligencia-artificial-abogados', priority: '0.9', changefreq: 'monthly' },
+    { loc: '/blog/ia-derecho-de-familia-abogados-prompts-convenio-regulador', priority: '0.9', changefreq: 'monthly' },
     { loc: '/blog/chatgpt-datos-clientes-abogados-version-gratuita-o-profesional', priority: '0.9', changefreq: 'monthly' },
     { loc: '/blog/mejores-ia-juridicas-espana-generalistas-vs-especializadas', priority: '0.9', changefreq: 'monthly' },
     { loc: '/blog/como-redactar-escritos-judiciales-con-ia', priority: '0.9', changefreq: 'monthly' },
