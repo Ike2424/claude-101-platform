@@ -1,5 +1,5 @@
 // Botón "Copiar" en cada plantilla.
-document.querySelectorAll('.prompt-box').forEach(function (box) {
+document.querySelectorAll('.prompt-box, .p pre').forEach(function (box) {
   var text = box.innerText.trim();
   var b = document.createElement('button');
   b.type = 'button';

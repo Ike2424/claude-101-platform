@@ -36,7 +36,86 @@ ul.check li::before { content:"☐"; position:absolute; left:16px; color:var(--g
 <h2>Documentos editables</h2>
 <ul><li><a href="/kit/politica-uso-ia.docx" download>Política de uso de IA (Word)</a></li>
 <li><a href="/kit/registro-uso-ia.xlsx" download>Registro de uso por asunto (Excel)</a></li></ul>
-<h2>12 prompts listos para usar</h2>
+<h2>Prompts por materia</h2>
+<h2>Laboral</h2>
+<div class="p"><h3>Modificación sustancial de condiciones</h3><pre>ROL: abogado laboralista español.
+TAREA: analiza la comunicación: qué condición cambia, qué causa alega y qué información falta.
+FORMATO: tabla [Cambio | Causa alegada | Hueco o debilidad].
+VERIFICACIÓN: usa solo lo que está en el texto; si falta un dato, pídemelo. Marca toda norma o sentencia como «a comprobar».
+COMUNICACIÓN: &lt;pega el texto anonimizado&gt;</pre></div>
+<div class="p"><h3>Finiquito</h3><pre>ROL: abogado laboralista español.
+TAREA: separa los conceptos del finiquito, indica los que no aparecen y los cálculos que debo rehacer.
+FORMATO: tabla [Concepto | Importe | Qué comprobar].
+VERIFICACIÓN: usa solo lo que está en el texto; si falta un dato, pídemelo. Marca toda norma o sentencia como «a comprobar».
+FINIQUITO: &lt;pega el texto anonimizado&gt;</pre></div>
+<div class="p"><h3>Registro de jornada</h3><pre>ROL: abogado laboralista español.
+TAREA: compara el registro de jornada con el horario pactado y localiza excesos y días sin registro.
+FORMATO: tabla [Fecha | Pactado | Registrado | Diferencia].
+VERIFICACIÓN: usa solo lo que está en el texto; si falta un dato, pídemelo. Marca toda norma o sentencia como «a comprobar».
+REGISTRO Y HORARIO: &lt;pega el texto anonimizado&gt;</pre></div>
+<div class="p"><h3>Preparar un interrogatorio</h3><pre>ROL: abogado laboralista español.
+TAREA: propón preguntas para el testigo a partir de los hechos discutidos.
+FORMATO: preguntas cerradas agrupadas por hecho, con lo que busca cada una.
+VERIFICACIÓN: usa solo lo que está en el texto; si falta un dato, pídemelo. Marca toda norma o sentencia como «a comprobar».
+HECHOS DISCUTIDOS: &lt;pega el texto anonimizado&gt;</pre></div>
+<div class="p"><h3>Carta al cliente sobre viabilidad</h3><pre>ROL: abogado laboralista español.
+TAREA: redacta una explicación de puntos fuertes, débiles y documentos pendientes, sin prometer resultado.
+FORMATO: carta breve en lenguaje llano.
+VERIFICACIÓN: usa solo lo que está en el texto; si falta un dato, pídemelo. Marca toda norma o sentencia como «a comprobar».
+NOTAS DEL ASUNTO: &lt;pega el texto anonimizado&gt;</pre></div>
+<h2>Civil</h2>
+<div class="p"><h3>Contrato de arrendamiento</h3><pre>ROL: abogado civilista español.
+TAREA: revisa el contrato desde la posición del &lt;arrendador/arrendatario&gt; y localiza cláusulas desequilibradas o ambiguas.
+FORMATO: tabla [Cláusula | Riesgo | Redacción alternativa].
+VERIFICACIÓN: usa solo lo que está en el texto; si falta un dato, pídemelo. Marca toda norma o sentencia como «a comprobar».
+CONTRATO: &lt;pega el texto anonimizado&gt;</pre></div>
+<div class="p"><h3>Reclamación previa de cantidad</h3><pre>ROL: abogado civilista español.
+TAREA: redacta un requerimiento de pago con hechos, importe desglosado y forma de cumplir.
+FORMATO: carta formal con huecos [entre corchetes].
+VERIFICACIÓN: usa solo lo que está en el texto; si falta un dato, pídemelo. Marca toda norma o sentencia como «a comprobar».
+DATOS: &lt;pega el texto anonimizado&gt;</pre></div>
+<div class="p"><h3>Contestación: puntos a rebatir</h3><pre>ROL: abogado civilista español.
+TAREA: separa cada afirmación de la demanda y señala qué prueba necesitaría para negarla.
+FORMATO: tabla [Hecho de la demanda | Admitir o negar | Prueba necesaria].
+VERIFICACIÓN: usa solo lo que está en el texto; si falta un dato, pídemelo. Marca toda norma o sentencia como «a comprobar».
+DEMANDA: &lt;pega el texto anonimizado&gt;</pre></div>
+<div class="p"><h3>Sucesión: mapa del testamento</h3><pre>ROL: abogado civilista español.
+TAREA: extrae herederos, legatarios, bienes, cargas y condiciones.
+FORMATO: tabla [Persona | Qué recibe | Condición | Cláusula].
+VERIFICACIÓN: usa solo lo que está en el texto; si falta un dato, pídemelo. Marca toda norma o sentencia como «a comprobar».
+TESTAMENTO: &lt;pega el texto anonimizado&gt;</pre></div>
+<div class="p"><h3>Convenio regulador</h3><pre>ROL: abogado de familia español.
+TAREA: localiza lagunas y cláusulas que puedan generar conflicto al ejecutarse.
+FORMATO: tabla [Cláusula | Problema | Propuesta].
+VERIFICACIÓN: usa solo lo que está en el texto; si falta un dato, pídemelo. Marca toda norma o sentencia como «a comprobar».
+BORRADOR: &lt;pega el texto anonimizado&gt;</pre></div>
+<h2>Mercantil</h2>
+<div class="p"><h3>Pacto de socios</h3><pre>ROL: abogado mercantilista español.
+TAREA: resume mayorías, bloqueos, transmisión de participaciones y salida de socios; señala lo que no está regulado.
+FORMATO: tabla [Materia | Qué dice | Qué falta].
+VERIFICACIÓN: usa solo lo que está en el texto; si falta un dato, pídemelo. Marca toda norma o sentencia como «a comprobar».
+PACTO: &lt;pega el texto anonimizado&gt;</pre></div>
+<div class="p"><h3>NDA</h3><pre>ROL: abogado mercantilista español.
+TAREA: revisa el acuerdo de confidencialidad desde la posición de &lt;parte&gt; y propón cambios.
+FORMATO: tabla [Cláusula | Cambio | Motivo].
+VERIFICACIÓN: usa solo lo que está en el texto; si falta un dato, pídemelo. Marca toda norma o sentencia como «a comprobar».
+NDA: &lt;pega el texto anonimizado&gt;</pre></div>
+<div class="p"><h3>Condiciones generales</h3><pre>ROL: abogado mercantilista español.
+TAREA: localiza cláusulas que un adherente podría discutir y explica por qué.
+FORMATO: lista ordenada por riesgo.
+VERIFICACIÓN: usa solo lo que está en el texto; si falta un dato, pídemelo. Marca toda norma o sentencia como «a comprobar».
+CONDICIONES: &lt;pega el texto anonimizado&gt;</pre></div>
+<div class="p"><h3>Acta a partir de notas</h3><pre>ROL: secretario de consejo.
+TAREA: convierte las notas en un borrador de acta sin añadir acuerdos ni intervenciones.
+FORMATO: asistentes, orden del día, deliberación y acuerdos.
+VERIFICACIÓN: usa solo lo que está en el texto; si falta un dato, pídemelo. Marca toda norma o sentencia como «a comprobar».
+NOTAS: &lt;pega el texto anonimizado&gt;</pre></div>
+<div class="p"><h3>Cronología de un incumplimiento</h3><pre>ROL: abogado mercantilista español.
+TAREA: ordena las comunicaciones entre las partes y señala qué incumplimiento acredita cada una.
+FORMATO: tabla [Fecha | Emisor | Contenido | Qué acredita].
+VERIFICACIÓN: usa solo lo que está en el texto; si falta un dato, pídemelo. Marca toda norma o sentencia como «a comprobar».
+CORREOS: &lt;pega el texto anonimizado&gt;</pre></div>
+<h2>12 prompts generales</h2>
   <div class="p"><h3><span>1</span>Revisar un contrato</h3><pre>ROL: abogado revisor de contratos.
 TAREA: localiza cláusulas problemáticas o abusivas en el contrato adjunto.
 FORMATO: tabla [Cláusula | Riesgo | Alternativa sugerida].
@@ -82,4 +161,4 @@ ADVERTENCIA: no cites sentencias concretas si no puedes verificarlas; márcalas 
   </ul>
 
   
-</div></main></body></html>
+</div></main><script src="/copy-prompts.js" defer></script></body></html>
