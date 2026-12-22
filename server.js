@@ -27,7 +27,7 @@ import contactRouter from './routes/contact.js';
 import leadRouter from './routes/lead.js';
 import certificatesRouter from './routes/certificates.js';
 import quizRouter from './routes/quiz.js';
-import libroRouter, { getChapterSlugs } from './routes/libro.js';
+import libroRouter from './routes/libro.js';
 import { requireAuth } from './middleware/requireAuth.js';
 import { requirePaid } from './middleware/requirePaid.js';
 import { vhost } from './middleware/vhost.js';
@@ -240,6 +240,7 @@ Sitemap: ${PUBLIC_URL}/sitemap.xml
 app.get('/sitemap.xml', (_req, res) => {
   const urls = [
     { loc: '/', priority: '1.0', changefreq: 'weekly' },
+    { loc: '/consultoria-claude', priority: '0.8', changefreq: 'monthly' },
     { loc: '/sobre', priority: '0.7', changefreq: 'monthly' },
     { loc: '/blog', priority: '0.9', changefreq: 'weekly' },
     { loc: '/blog/ia-para-abogados-guia-practica', priority: '0.9', changefreq: 'monthly' },
@@ -258,16 +259,11 @@ app.get('/sitemap.xml', (_req, res) => {
     { loc: '/blog/politica-uso-ia-despacho-abogados-plantilla', priority: '0.9', changefreq: 'monthly' },
     { loc: '/blog/notebooklm-gemini-notebook-para-abogados', priority: '0.9', changefreq: 'monthly' },
     { loc: '/blog/circular-3-2026-cgae-inteligencia-artificial-abogados', priority: '0.9', changefreq: 'monthly' },
-    { loc: '/blog/chatgpt-datos-clientes-abogados-version-gratuita-o-profesional', priority: '0.9', changefreq: 'monthly' },
     { loc: '/blog/mejores-ia-juridicas-espana-generalistas-vs-especializadas', priority: '0.9', changefreq: 'monthly' },
     { loc: '/blog/como-redactar-escritos-judiciales-con-ia', priority: '0.9', changefreq: 'monthly' },
     { loc: '/blog/ia-para-procuradores-y-personal-de-despacho', priority: '0.9', changefreq: 'monthly' },
     { loc: '/blog/5-prompts-que-cambian-tu-flujo-de-trabajo', priority: '0.8', changefreq: 'monthly' },
-    { loc: '/blog/claude-vs-chatgpt-cual-elegir', priority: '0.8', changefreq: 'monthly' },
-    { loc: '/blog/como-empezar-con-claude', priority: '0.8', changefreq: 'monthly' },
-    { loc: '/blog/que-datos-puedo-compartir-con-claude', priority: '0.8', changefreq: 'monthly' },
     { loc: '/blog/como-usar-claude-ai-guia-completa', priority: '0.8', changefreq: 'monthly' },
-    { loc: '/blog/que-es-claude-ia-anthropic', priority: '0.8', changefreq: 'monthly' },
     { loc: '/blog/como-escribir-prompts-claude', priority: '0.8', changefreq: 'monthly' },
     { loc: '/blog/ia-para-pymes-autonomos', priority: '0.8', changefreq: 'monthly' },
     { loc: '/blog/claude-gratis-vs-pro', priority: '0.8', changefreq: 'monthly' },
@@ -278,8 +274,6 @@ app.get('/sitemap.xml', (_req, res) => {
     { loc: '/contacto', priority: '0.6', changefreq: 'monthly' },
     { loc: '/terminos', priority: '0.3', changefreq: 'yearly' },
     { loc: '/privacidad', priority: '0.3', changefreq: 'yearly' },
-    { loc: '/libro', priority: '0.8', changefreq: 'weekly' },
-    ...getChapterSlugs().map((slug) => ({ loc: `/libro/${slug}`, priority: '0.7', changefreq: 'monthly' })),
   ];
   const today = new Date().toISOString().split('T')[0];
   res.type('application/xml').send(`<?xml version="1.0" encoding="UTF-8"?>
@@ -350,8 +344,22 @@ app.get('/api/config', (_req, res) => {
   });
 });
 
-// Ampliaciones del libro (páginas públicas enlazadas por QR)
+// El libro se retiró. /libro/baja se mantiene: es el enlace de baja de los emails.
+app.get(/^\/(libro(?!\/baja\/?$)|qr-libro)(\/.*)?$/, (_req, res) => res.redirect(301, '/'));
 app.use('/libro', libroRouter);
+
+// Artículos fusionados: la URL antigua apunta a la que se queda.
+const BLOG_MERGED = {
+  'claude-vs-chatgpt-cual-elegir': 'chatgpt-vs-claude-para-abogados',
+  'chatgpt-datos-clientes-abogados-version-gratuita-o-profesional': 'datos-clientes-ia-rgpd-secreto-profesional-abogados',
+  'que-datos-puedo-compartir-con-claude': 'datos-clientes-ia-rgpd-secreto-profesional-abogados',
+  'que-es-claude-ia-anthropic': 'como-usar-claude-ai-guia-completa',
+  'como-empezar-con-claude': 'como-usar-claude-ai-guia-completa',
+};
+app.get('/blog/:slug', (req, res, next) => {
+  const to = BLOG_MERGED[req.params.slug.replace(/\.html$/, '')];
+  return to ? res.redirect(301, `/blog/${to}`) : next();
+});
 
 // ============================================================
 // 7) Rutas gated
@@ -371,6 +379,10 @@ app.get('/app/progreso', requireAuth, requirePaid, (_req, res) => {
 });
 
 // Glosario interactivo cruzado
+app.get('/app/kit', requireAuth, requirePaid, (_req, res) => {
+  res.sendFile(path.join(__dirname, 'public', 'kit.html'));
+});
+app.get('/consultoria-claude', (_req, res) => res.sendFile(path.join(__dirname, 'public', 'consultoria-claude.html')));
 app.get('/app/glosario', requireAuth, requirePaid, (_req, res) => {
   res.sendFile(path.join(__dirname, 'public', 'glosario.html'));
 });
@@ -405,6 +417,7 @@ app.use('/api/course', requireAuth, requirePaid, courseRouter);
 const PAID_PAGES = new Set([
   '/course', '/course.html',
   '/glosario', '/glosario.html',
+  '/kit', '/kit.html', '/kit/politica-uso-ia.docx', '/kit/registro-uso-ia.xlsx',
   '/resumenes', '/resumenes.html',
   '/playground', '/playground.html',
   '/progreso', '/progreso.html',

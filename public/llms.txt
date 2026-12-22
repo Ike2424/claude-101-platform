@@ -1,6 +1,6 @@
 # Academia101 — IA para abogados
 
-> Curso online en español de inteligencia artificial para abogados y despachos, basado en el libro "IA para Abogados" (José Salto Masáts y Enrique Masats). Pago único de 60 €, acceso vitalicio. Enseña a usar Claude con criterio: prompts jurídicos, confidencialidad y RGPD, verificación de alucinaciones y un caso práctico completo (caso García).
+> Curso online en español de inteligencia artificial para abogados y despachos. Pago único de 60 €, acceso vitalicio. Enseña a usar Claude con criterio: prompts jurídicos, confidencialidad y RGPD, verificación de alucinaciones y un caso práctico completo (caso García).
 
 ## Curso
 - [Landing del curso](https://academia101.com/): programa de 10 módulos, casos de uso jurídicos y precio.
@@ -22,13 +22,13 @@
 - [Política interna de uso de IA para despachos de abogados: plantilla y registro de uso](https://academia101.com/blog/politica-uso-ia-despacho-abogados-plantilla)
 - [NotebookLM, ahora Gemini Notebook, para abogados: usos, prompts y confidencialidad](https://academia101.com/blog/notebooklm-gemini-notebook-para-abogados)
 - [Circular 3/2026 del CGAE sobre inteligencia artificial: qué obliga al abogado](https://academia101.com/blog/circular-3-2026-cgae-inteligencia-artificial-abogados)
-- [¿Puedo usar ChatGPT con datos de clientes? Versión gratuita, de pago y profesional](https://academia101.com/blog/chatgpt-datos-clientes-abogados-version-gratuita-o-profesional)
+- [¿Puedo usar ChatGPT con datos de clientes? Versión gratuita, de pago y profesional](https://academia101.com/blog/datos-clientes-ia-rgpd-secreto-profesional-abogados)
 - [IA jurídicas en España: generalistas frente a especializadas, cuál elegir](https://academia101.com/blog/mejores-ia-juridicas-espana-generalistas-vs-especializadas)
 - [Cómo redactar escritos judiciales con IA sin inventar jurisprudencia](https://academia101.com/blog/como-redactar-escritos-judiciales-con-ia)
 - [IA para procuradores y personal de despacho: LexNET, plazos y tareas](https://academia101.com/blog/ia-para-procuradores-y-personal-de-despacho)
 
-## El libro
-- [Ampliaciones del libro "IA para Abogados"](https://academia101.com/libro)
+## Servicios
+- [Consultoría Claude para despachos y empresas](https://academia101.com/consultoria-claude)
 
 ## Optional
 - [Blog completo](https://academia101.com/blog)
