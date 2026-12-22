@@ -268,7 +268,6 @@ app.get('/sitemap.xml', (_req, res) => {
     { loc: '/blog/ia-para-pymes-autonomos', priority: '0.8', changefreq: 'monthly' },
     { loc: '/blog/claude-gratis-vs-pro', priority: '0.8', changefreq: 'monthly' },
     { loc: '/blog/claude-code-que-es', priority: '0.8', changefreq: 'monthly' },
-    { loc: '/recursos', priority: '0.8', changefreq: 'monthly' },
     { loc: '/docs', priority: '0.6', changefreq: 'monthly' },
     { loc: '/comunidad', priority: '0.6', changefreq: 'monthly' },
     { loc: '/contacto', priority: '0.6', changefreq: 'monthly' },
